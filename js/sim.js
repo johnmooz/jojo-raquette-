@@ -238,7 +238,7 @@ export class Sim {
     const b = this.b; b.v = V; b.top = top; b.bn = 0; b.front = false; b.age = 0; b.fx = null; b.off = 0; const own = this.lastTeam === p.team && !this.serving; this.touch = own && this.touch ? this.touch + 1 : 1;
     this.by[p.team] = p.i; this.prevTeam = this.lastTeam; this.lastTeam = p.team; this.lastP = p.i; this.ctrl = kind === 'controle'; this.serving = false; this.netHit = false; this.lastSp = sp || null;
     const s = hyp(...V) * 3.6; if (s > this.st.vmax[p.team]) this.st.vmax[p.team] = s; p.sw = { n: p.sw.n + 1, t: 0, kind, c: [...b.p] }; p.armed = null; p.lastD = 9; p.cool = .28;
-    if (sp) { b.fx = { k: sp, t: 0, side: -this.side(p.team), dir: rnd() < .5 ? -1 : 1, T: 1 }; this.st.sp[p.team]++; if (sp === 'sablier') for (const o of this.teams[1 - p.team]) o.slow = 2.2; }
+    if (sp) { b.fx = { k: sp, t: 0, side: -this.side(p.team), dir: rnd() < .5 ? -1 : 1, T: 1 }; this.st.sp[p.team]++; if (sp === 'arcenciel') p.gauge = .5; if (sp === 'sablier') for (const o of this.teams[1 - p.team]) o.slow = 2.2; }
     this.predict(); if (b.fx) { b.fx.T = Math.max(.3, this.land1[2]); this.predict(); }
     this.think0 = this.t; this.assign(); this.emit('hit', { p: p.i, kind, s, parf, sp, c: b.p.map(r2), q });
     for (const o of this.P) if (o.L) o.think = o.team === p.team ? .1 : o.L.rea * (.7 + rnd() * .6);
@@ -422,5 +422,5 @@ export class Sim {
 const EFF = ['turbo', 'maxi', 'or', 'bulle', 'petit', 'boue'];
 const r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;
 /* coups spéciaux : vitesse du temps et décalage de la trajectoire, connus à l'avance pour que tout le monde voie la même chose */
-export function tScale(fx, t) { if (fx.k === 'eclair') { const k = t / (fx.T || 1); return k < .22 ? 1 : k < .6 ? .22 : 1.9; } if (fx.k === 'comete') return 1.12; if (fx.k === 'geant') return .92; return 1; }
-export function offset(fx) { const k = clamp(fx.t / (fx.T || 1), 0, 1), e = Math.sin(Math.PI * k); if (fx.k === 'serpent') return Math.sin(k * Math.PI * 5) * 1.05 * e * fx.dir; if (fx.k === 'tornade') return e * 2.3 * fx.dir; return 0; }
+export function tScale(fx, t) { if (fx.k === 'eclair') { const k = t / (fx.T || 1); return k < .22 ? 1 : k < .6 ? .22 : 1.9; } if (fx.k === 'comete') return 1.12; const u = t / (fx.T || 1); if (fx.k === 'fusee') return u < .5 ? .6 : 1.75; if (fx.k === 'papillon') return .72; if (fx.k === 'castagnettes') return u < 1 ? 1 + .72 * Math.sin(u * Math.PI * 6 - 1) : 1; if (fx.k === 'geant') return .92; return 1; }
+export function offset(fx) { const k = clamp(fx.t / (fx.T || 1), 0, 1), e = Math.sin(Math.PI * k); if (fx.k === 'serpent') return Math.sin(k * Math.PI * 5) * 1.05 * e * fx.dir; if (fx.k === 'tornade') return e * 2.3 * fx.dir; if (fx.k === 'boomerang') return Math.sin(k * Math.PI * 2) * 1.75 * fx.dir; if (fx.k === 'papillon') return Math.sin(k * Math.PI * 11) * .5 * e * fx.dir; return 0; }

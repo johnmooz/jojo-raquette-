@@ -52,6 +52,11 @@ export const SPECIAUX = {
   mirage:   { nom: 'Mirage',         col: '#ff7ac8', desc: 'Trois projectiles, un seul est le vrai.' },
   eclair:   { nom: 'Éclair',         col: '#ffe14d', desc: 'Reste suspendu un instant, puis file.' },
   geant:    { nom: 'Géant',          col: '#ff9f6b', desc: 'Projectile énorme qui repousse l’adversaire.' },
+  boomerang: { nom: 'Boomerang',     col: '#ff8f3f', desc: 'Part d’un côté, revient de l’autre.' },
+  fusee:    { nom: 'Fusée',          col: '#ff4d6d', desc: 'Décolle doucement, puis accélère d’un coup.' },
+  arcenciel: { nom: 'Arc-en-ciel',   col: '#ff9ad5', desc: 'Frappe précise qui rend la moitié de la jauge.' },
+  papillon: { nom: 'Papillon',       col: '#b9f27c', desc: 'Volette lentement en zigzags serrés.' },
+  castagnettes: { nom: 'Castagnettes', col: '#ff3b3b', desc: 'Change de rythme sans arrêt : lent, vite, lent, vite.' },
   sablier:  { nom: 'Sablier',        col: '#e8c47a', desc: 'Le temps ralentit pour l’adversaire.' },
 };
 
@@ -62,11 +67,16 @@ export const JOUEURS = [
   { id: 'maxime', nom: 'Maxime',  v: 2, p: 5, c: 2, d: 3, sp: 'geant',   desc: 'Un mètre quatre-vingt-quinze de puissance.', peau: '#f0c4a2', chev: '#c98a35', coupe: 'brosse', t: 1.11, l: 1.22, barbe: true },
   { id: 'aiko',   nom: 'Aïko',    v: 4, p: 2, c: 5, d: 2, sp: 'fantome', desc: 'Place l’amorti où elle veut.', peau: '#f3d0ae', chev: '#15131a', coupe: 'carre', t: .92, l: .88, f: true },
   { id: 'samba',  nom: 'Samba',   v: 4, p: 3, c: 2, d: 5, sp: 'eclair',  desc: 'Saute au-dessus des problèmes.', peau: '#6b432b', chev: '#0f0b0a', coupe: 'afro', t: 1.05, l: .95 },
-  { id: 'freya',  nom: 'Freya',   v: 3, p: 4, c: 3, d: 3, sp: 'glace',   desc: 'Calme polaire, frappe lourde.', peau: '#f6d5c0', chev: '#ecd9a0', coupe: 'tresse', t: 1.03, l: 1.0, f: true },
+  { id: 'freya',  nom: 'Freya',   v: 3, p: 4, c: 3, d: 3, sp: 'glace',   desc: 'Calme polaire, frappe lourde.', peau: '#f6d5c0', chev: '#e3c069', coupe: 'tresse', t: 1.03, l: 1.0, f: true },
   { id: 'rafik',  nom: 'Rafik',   v: 3, p: 3, c: 4, d: 3, sp: 'tornade', desc: 'Met de l’effet dans tout, même le café.', peau: '#b9794e', chev: '#201510', coupe: 'boucles', t: 1.0, l: 1.02, barbe: true },
   { id: 'paulette', nom: 'Paulette', v: 1, p: 3, c: 5, d: 2, sp: 'enclume', desc: 'Soixante ans de club. Elle lit le jeu.', peau: '#f1cdb4', chev: '#dfe3ea', coupe: 'chignon', t: .88, l: 1.04, f: true, lunettes: true },
   { id: 'neo',    nom: 'Néo',     v: 4, p: 3, c: 3, d: 3, sp: 'mirage',  desc: 'Cheveux bleus, idées tordues.', peau: '#dba57c', chev: '#2f6bff', coupe: 'pics', t: .98, l: .92 },
   { id: 'inca',   nom: 'Inès',    v: 3, p: 3, c: 3, d: 4, sp: 'sablier', desc: 'Prend toujours son temps, pas le tien.', peau: '#a96c43', chev: '#5c1f2e', coupe: 'longs', t: .99, l: .95, f: true },
+  { id: 'zoe',    nom: 'Zoé',     v: 4, p: 2, c: 4, d: 3, sp: 'boomerang', desc: 'Couettes au vent et effets impossibles.', peau: '#f8d9c4', chev: '#d2602a', coupe: 'couettes', t: .93, l: .9, f: true, yeux: '#3f8f5a', taches: true },
+  { id: 'naima',  nom: 'Naïma',   v: 3, p: 4, c: 2, d: 4, sp: 'fusee',   desc: 'Ancienne sprinteuse, démarre au quart de tour.', peau: '#7a4a2e', chev: '#17100e', coupe: 'nattes', t: 1.04, l: .95, f: true },
+  { id: 'chloe',  nom: 'Chloé',   v: 3, p: 3, c: 4, d: 3, sp: 'arcenciel', desc: 'Toujours souriante, même à 0 à 10.', peau: '#f3cbb0', chev: '#e2b04a', coupe: 'ondule', t: .98, l: .91, f: true, yeux: '#3f86c8' },
+  { id: 'mei',    nom: 'Mei',     v: 5, p: 1, c: 4, d: 3, sp: 'papillon', desc: 'La plus petite, la plus rapide.', peau: '#f2cfae', chev: '#2a1720', coupe: 'macarons', t: .87, l: .87, f: true },
+  { id: 'carmen', nom: 'Carmen',  v: 2, p: 5, c: 3, d: 3, sp: 'castagnettes', desc: 'Une rose dans les cheveux, un canon dans le bras.', peau: '#cf9468', chev: '#2d1610', coupe: 'ondule', t: 1.02, l: 1.02, f: true, rose: true },
 ];
 
 // Objets : bons pour soi (moi) ou contre l'équipe d'en face

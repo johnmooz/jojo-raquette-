@@ -1,0 +1,20 @@
+JOJO RAQUETTE - VERSION WINDOWS
+
+1. Décompresse le dossier où tu veux.
+2. Double-clique sur « Jojo Raquette.exe ». Rien à installer.
+
+Si Windows affiche « Windows a protégé votre ordinateur » : clique sur
+« Informations complémentaires », puis « Exécuter quand même ». Ce message
+apparaît parce que le programme n'est pas signé par un éditeur payant.
+
+Il faut Microsoft Edge (déjà présent sur Windows 10 et 11) ou Google Chrome.
+F11 : plein écran.
+
+Le jeu marche sans internet. Internet sert seulement à jouer en ligne avec
+un code et à enregistrer les records.
+
+CLAVIER   ZQSD ou flèches : bouger et viser
+          Espace frappe, J smash, K amorti, L lob
+          E ou Maj coup spécial, C contrôle (tennis ballon), Échap pause
+MANETTE   A frappe, B smash, X amorti, Y lob, RB spécial, LB contrôle
+CASQUE    Casque relié au PC : bouton « Jouer en VR » avant le match

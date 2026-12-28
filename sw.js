@@ -1,5 +1,3 @@
-// Garde le jeu utilisable hors connexion : réseau d'abord, copie locale sinon.
-const NOM = 'jojo-raquette-2';
+// Le jeu a déménagé dans jeu/ : on retire l'ancien enregistrement de cette adresse.
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('jojo-raquette') && n !== NOM).map(n => caches.delete(n)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /\.zip$/.test(u.pathname)) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(NOM).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }))); });
+self.addEventListener('activate', e => e.waitUntil(self.registration.unregister()));

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="quitter-vr.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Jojo Raquette : badminton, tennis, tennis de table, squash et padel</title>
+<meta name="description" content="Jeu de raquettes en 3D : badminton, tennis, tennis de table, tennis ballon, squash et padel. Seul, à deux ou en ligne par code, sur PC, téléphone et casque VR.">
+<meta property="og:title" content="Jojo Raquette"><meta property="og:description" content="Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D. PC, téléphone, casque VR et Windows."><meta property="og:image" content="https://johnmooz.github.io/jojo-raquette-/jeu/img/partage.jpg">
+<meta name="theme-color" content="#0e2f2b"><link rel="icon" href="img/icone-192.png"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Raquette"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+<div id="voile"></div>
+
+<main id="accueil" class="ecran">
+  <header><h1>Jojo <b>Raquette</b></h1><p>Choisis ton sport</p></header>
+  <div id="sports"></div>
+  <div class="actions">
+    <button class="gros" data-va="match"><b>Match</b><span>contre l’ordinateur ou à deux ici</span></button>
+    <button class="gros" data-va="tournoi"><b>Tournoi</b><span>trois tours jusqu’à la coupe</span></button>
+    <button class="gros" data-va="ligne"><b>En ligne</b><span>avec un code, gratuit</span></button>
+    <button class="gros" data-va="entrainement"><b>Entraînement</b><span>sans compter les points</span></button>
+  </div>
+  <div id="record" class="record"></div>
+  <nav class="bas"><button data-va="options">Options</button><button data-va="aide">Commandes</button><a id="win" href="../">Toutes les versions</a></nav>
+</main>
+
+<main id="reglages" class="ecran panneau" hidden>
+  <header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2 id="rTitre"></h2></header>
+  <div id="onglets" role="tablist"></div>
+  <div id="page"></div>
+  <footer><button id="jouer" class="principal">Jouer</button><button id="jouerVR" class="second" hidden>Jouer en VR</button></footer>
+</main>
+
+<main id="ligne" class="ecran panneau" hidden>
+  <header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>En ligne</h2></header>
+  <div id="ligneCorps"></div>
+</main>
+
+<main id="options" class="ecran panneau" hidden><header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>Options</h2></header><div id="optPage" class="defile"></div></main>
+<main id="aide" class="ecran panneau" hidden><header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>Commandes</h2></header><div class="defile" id="aidePage"></div></main>
+
+<div id="hud" hidden>
+  <div id="score"></div>
+  <button id="bPause" aria-label="Pause"><i></i><i></i></button>
+  <div id="vent" hidden></div>
+  <div id="annonce"></div><div id="sous"></div>
+  <div id="vitesse"></div>
+  <div id="astuce"></div>
+  <button id="objet" data-coup="objet" aria-label="Utiliser l’objet" hidden><img alt="" hidden><span></span></button>
+  <canvas id="boue" hidden></canvas>
+  <div id="jauge"><i></i><span></span></div>
+  <div id="tactile">
+    <div id="zone"><div id="stick"><i></i></div></div>
+    <div id="boutons"><button data-coup="lob">Lob</button><button data-coup="smash">Smash</button><button data-coup="amorti">Amorti</button><button data-coup="controle">Contrôle</button><button data-coup="special">Spécial</button><button data-coup="frappe">Frappe</button></div>
+  </div>
+</div>
+
+<div id="pause" class="boite" hidden><h2>Pause</h2><button data-va="reprendre" class="principal">Reprendre</button><button data-va="recommencer">Recommencer</button><button data-va="options">Options</button><button data-va="aide">Commandes</button><button data-va="quitter">Quitter le match</button></div>
+<div id="fin" class="boite" hidden><h2 id="fTitre"></h2><p id="fSous"></p><table id="fStats"></table><p id="fScore"></p><div id="fBoutons"></div></div>
+<div id="charge"><b>Jojo Raquette</b><span>On tend les filets…</span></div>
+<div id="toast"></div>
+<script src="scores.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>

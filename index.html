@@ -1,68 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<script src="quitter-vr.js"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Jojo Raquette : badminton, tennis, tennis de table, squash et padel</title>
-<meta name="description" content="Jeu de raquettes en 3D : badminton, tennis, tennis de table, tennis ballon, squash et padel. Seul, à deux ou en ligne par code, sur PC, téléphone et casque VR.">
-<meta property="og:title" content="Jojo Raquette"><meta property="og:description" content="Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D. PC, téléphone, casque VR et Windows."><meta property="og:image" content="https://johnmooz.github.io/jojo-raquette-/img/partage.jpg">
-<meta name="theme-color" content="#0e2f2b"><link rel="icon" href="img/icone-192.png"><link rel="apple-touch-icon" href="img/icone-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
-</head>
-<body>
-<div id="scene"></div>
-<div id="voile"></div>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* anciens liens d'invitation et icônes déjà installées */(function(){var c=/[?&]code=([A-Za-z]{4})/.exec(location.search);if(c||navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)location.replace('jeu/'+(c?'?code='+c[1]:''))})()</script>
+<title>Jojo Raquette : jouer sur PC, iPhone, Android et casque VR</title>
+<meta name="description" content="Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D. Dans le navigateur, sur iPhone, Android, PC Windows et casque Quest.">
+<meta property="og:title" content="Jojo Raquette"><meta property="og:description" content="Six sports de raquette en 3D, sur PC, téléphone et casque VR."><meta property="og:image" content="https://johnmooz.github.io/jojo-raquette-/jeu/img/partage.jpg"><meta name="theme-color" content="#0e2f2b"><link rel="icon" href="jeu/img/icone-192.png">
+<style>@font-face{font-family:"Anybody Variable";src:url(jeu/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}@font-face{font-family:"Figtree Variable";src:url(jeu/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#0e2f2b;color:#eef7f3;font:17px/1.55 "Figtree Variable",system-ui,sans-serif}[hidden]{display:none!important}
+h1,h2,h3{font-family:"Anybody Variable",sans-serif;font-weight:900;font-stretch:115%;line-height:1.02;letter-spacing:-.01em;margin:0}a{color:#ffe14d}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.b{display:block;width:100%;text-align:center;background:#ffe14d;color:#0b1f1d;font:800 17px/1.2 "Figtree Variable",sans-serif;padding:15px 16px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}.b.s{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+@media(hover:hover){.b:hover{background:#fff}.b.s:hover{color:#0b1f1d}}ol,ul{margin:0;padding-left:24px}li{margin:8px 0}.n{color:#bfe0d6;font-size:15px}
 
-<main id="accueil" class="ecran">
-  <header><h1>Jojo <b>Raquette</b></h1><p>Choisis ton sport</p></header>
-  <div id="sports"></div>
-  <div class="actions">
-    <button class="gros" data-va="match"><b>Match</b><span>contre l’ordinateur ou à deux ici</span></button>
-    <button class="gros" data-va="tournoi"><b>Tournoi</b><span>trois tours jusqu’à la coupe</span></button>
-    <button class="gros" data-va="ligne"><b>En ligne</b><span>avec un code, gratuit</span></button>
-    <button class="gros" data-va="entrainement"><b>Entraînement</b><span>sans compter les points</span></button>
-  </div>
-  <div id="record" class="record"></div>
-  <nav class="bas"><button data-va="options">Options</button><button data-va="aide">Commandes</button><a id="win" href="Jojo_Raquette_Windows.zip" download>Version Windows</a></nav>
-</main>
-
-<main id="reglages" class="ecran panneau" hidden>
-  <header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2 id="rTitre"></h2></header>
-  <div id="onglets" role="tablist"></div>
-  <div id="page"></div>
-  <footer><button id="jouer" class="principal">Jouer</button><button id="jouerVR" class="second" hidden>Jouer en VR</button></footer>
-</main>
-
-<main id="ligne" class="ecran panneau" hidden>
-  <header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>En ligne</h2></header>
-  <div id="ligneCorps"></div>
-</main>
-
-<main id="options" class="ecran panneau" hidden><header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>Options</h2></header><div id="optPage" class="defile"></div></main>
-<main id="aide" class="ecran panneau" hidden><header><button class="retour" data-va="retour" aria-label="Retour">‹</button><h2>Commandes</h2></header><div class="defile" id="aidePage"></div></main>
-
-<div id="hud" hidden>
-  <div id="score"></div>
-  <button id="bPause" aria-label="Pause"><i></i><i></i></button>
-  <div id="vent" hidden></div>
-  <div id="annonce"></div><div id="sous"></div>
-  <div id="vitesse"></div>
-  <div id="astuce"></div>
-  <button id="objet" data-coup="objet" aria-label="Utiliser l’objet" hidden><img alt="" hidden><span></span></button>
-  <canvas id="boue" hidden></canvas>
-  <div id="jauge"><i></i><span></span></div>
-  <div id="tactile">
-    <div id="zone"><div id="stick"><i></i></div></div>
-    <div id="boutons"><button data-coup="lob">Lob</button><button data-coup="smash">Smash</button><button data-coup="amorti">Amorti</button><button data-coup="controle">Contrôle</button><button data-coup="special">Spécial</button><button data-coup="frappe">Frappe</button></div>
-  </div>
-</div>
-
-<div id="pause" class="boite" hidden><h2>Pause</h2><button data-va="reprendre" class="principal">Reprendre</button><button data-va="recommencer">Recommencer</button><button data-va="options">Options</button><button data-va="aide">Commandes</button><button data-va="quitter">Quitter le match</button></div>
-<div id="fin" class="boite" hidden><h2 id="fTitre"></h2><p id="fSous"></p><table id="fStats"></table><p id="fScore"></p><div id="fBoutons"></div></div>
-<div id="charge"><b>Jojo Raquette</b><span>On tend les filets…</span></div>
-<div id="toast"></div>
-<script src="scores.js"></script>
-<script type="module" src="js/main.js"></script>
-</body></html>
+header{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:linear-gradient(90deg,rgba(9,30,28,.88),rgba(9,30,28,.35) 55%,rgba(9,30,28,0)),linear-gradient(rgba(14,47,43,0) 62%,#0e2f2b),url(images/accueil.webp) 60% 30%/cover}
+.w{width:min(1120px,100%);margin:0 auto;padding:0 22px}header .w{padding-top:90px;padding-bottom:34px}.p{position:absolute;top:18px;left:max(22px,calc(50% - 538px));font-weight:700;color:#fff}
+h1{font-size:clamp(46px,9vw,96px);line-height:.92}h1 b{display:block;color:#ffe14d;font-weight:900}header p{max-width:34ch;font-size:19px;margin:16px 0 22px}.go{display:flex;flex-wrap:wrap;gap:12px}.go .b{width:auto;min-width:210px;padding:17px 24px;font-size:19px}
+section{padding:34px 0 8px}h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}
+.v{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:#fff;border:3px solid #fff}.v>div{grid-column:span 2;background:#14514a;padding:22px;display:flex;flex-direction:column;gap:10px}.v>div:nth-child(n+4){grid-column:span 3}.v h3{font-size:23px}.v p{margin:0;flex:1}.v .moi{background:#1d6d62}.v .moi h3::after{content:"ton appareil";display:inline-block;margin-left:10px;padding:3px 8px;background:#ffe14d;color:#0b1f1d;font:800 13px "Figtree Variable",sans-serif;letter-spacing:0;vertical-align:4px;border-radius:3px}.v .d{display:grid;gap:8px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px;aspect-ratio:16/9;object-fit:cover}figcaption{padding-top:7px;font-weight:700}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 46px}.deux h3{font-size:21px;margin-bottom:10px}
+details{border-top:2px solid rgba(255,255,255,.35);padding:4px 0}details:last-of-type{border-bottom:2px solid rgba(255,255,255,.35)}summary{cursor:pointer;font:800 20px "Anybody Variable",sans-serif;padding:13px 0}details>div{padding:0 0 16px;max-width:70ch}
+.mix{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center}.mix img{width:100%;height:auto;border-radius:4px;display:block}.mix img+img{max-width:none}.qr{display:flex;gap:20px;align-items:center;margin-top:18px}.qr svg{flex:none;width:132px;height:132px;border-radius:4px}
+footer{padding:34px 0 60px}
+@media(max-width:860px){.v,.g{grid-template-columns:1fr 1fr}.v>div,.v>div:nth-child(n+4){grid-column:auto}.v>div:first-child{grid-column:1/-1}.deux{grid-template-columns:1fr}}
+@media(max-width:560px){.v{grid-template-columns:1fr}.v>div,.v>div:first-child{grid-column:auto}.g{gap:10px}.mix{grid-template-columns:1fr}.mix>img{max-width:220px;margin:auto}.go .b{width:100%}header{background-position:0 0,0 0,72% 30%}}
+</style></head><body>
+<header><a class="p" href="https://johnmooz.github.io/news/">Portail</a><div class="w"><h1>Jojo <b>Raquette</b></h1><p>Badminton, tennis, tennis de table, tennis ballon, squash et padel. Seul, à deux ou en ligne.</p><div class="go"><a class="b" id="pr" href="jeu/">Jouer maintenant</a><a class="b s" href="#versions">Voir toutes les versions</a></div></div></header>
+<main class="w">
+<section id="versions"><h2>Choisis ta version</h2><div class="v">
+<div data-a="pc"><h3>Navigateur</h3><p>PC, Mac, tablette ou téléphone, sans rien installer. Le jeu démarre tout de suite.</p><a class="b" href="jeu/">Jouer maintenant</a></div>
+<div data-a="ios"><h3>iPhone et iPad</h3><p>Une icône sur ton écran d’accueil, le plein écran, et le jeu marche ensuite sans internet.</p><a class="b" href="jeu/installer.html">Installer sur iPhone</a></div>
+<div data-a="and"><h3>Android</h3><p>L’application à télécharger, ou l’icône ajoutée depuis Chrome sans fichier à installer.</p><div class="d"><a class="b" href="Jojo_Raquette.apk" download>Télécharger l’APK (2 Mo)</a><a class="b s" href="jeu/installer.html">Installer sans APK</a></div></div>
+<div data-a="quest"><h3>Casque Meta Quest</h3><p>Ta manette devient ta raquette. Joue tout de suite dans le navigateur du casque, ou installe l’APK pour l’avoir dans tes applications.</p><div class="d"><a class="b" href="Jojo_Raquette.apk" download>Télécharger l’APK (2 Mo)</a><a class="b s" href="jeu/">Jouer sans installer</a></div></div>
+<div data-a="win"><h3>PC Windows</h3><p>Un programme à lancer, sans installation ni compte. Windows 10 ou 11, avec clavier, manettes ou casque relié au PC.</p><a class="b" href="Jojo_Raquette_Windows.zip" download>Télécharger pour Windows (4 Mo)</a></div>
+</div><p class="n">Toutes les versions sont gratuites et peuvent jouer ensemble en ligne avec un code à 4 lettres. Les records en ligne s’enregistrent depuis la version navigateur.</p></section>
+<section><h2>Six sports, sept lieux</h2><div class="g"><figure><img loading="lazy" src="images/badminton.webp" width="960" height="540" alt="Un match de badminton dans le jeu"><figcaption>Badminton</figcaption></figure><figure><img loading="lazy" src="images/tennis.webp" width="960" height="540" alt="Un match de tennis dans le jeu"><figcaption>Tennis</figcaption></figure><figure><img loading="lazy" src="images/tennis-de-table.webp" width="960" height="540" alt="Un match de tennis de table dans le jeu"><figcaption>Tennis de table</figcaption></figure><figure><img loading="lazy" src="images/squash.webp" width="960" height="540" alt="Un match de squash dans le jeu"><figcaption>Squash</figcaption></figure><figure><img loading="lazy" src="images/padel.webp" width="960" height="540" alt="Un match de padel dans le jeu"><figcaption>Padel</figcaption></figure><figure><img loading="lazy" src="images/tennis-ballon.webp" width="960" height="540" alt="Un match de tennis ballon dans le jeu"><figcaption>Tennis ballon</figcaption></figure></div></section>
+<section><h2>Ce qu’il y a dedans</h2><div class="mix"><img loading="lazy" src="images/telephone.webp" width="390" height="844" alt="Le jeu sur téléphone, avec le joystick et les boutons de frappe"><div><ul>
+<li><b>15 joueurs et joueuses</b>, chacun avec son coup spécial, que tu peux désactiver.</li><li><b>8 raquettes</b> et <b>3 volants</b> : plume, hybride ou plastique.</li><li><b>Simple ou double</b>, 4 niveaux d’ordinateurs, tournoi et entraînement.</li><li><b>À deux sur le même écran</b>, ou <b>jusqu’à 4 en ligne</b> avec un code, sans abonnement.</li><li><b>Des objets</b> en option : peau de banane, boule de neige, seau de boue…</li><li><b>Clavier, souris, tactile, manette Bluetooth</b> ou casque VR.</li></ul>
+<div class="qr" id="qr"><svg viewBox="0 0 185 185" class="segno" role="img" aria-label="Code à scanner"><g transform="scale(5)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b1f1d" d="M2 2.5h7m1 0h2m2 0h6m5 0h1m2 0h7m-33 1h1m5 0h1m3 0h2m1 0h2m1 0h1m2 0h2m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m4 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m4 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m4 0h4m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h2m3 0h1m1 0h2m1 0h2m1 0h2m-25 1h1m3 0h1m1 0h3m1 0h3m2 0h1m1 0h1m2 0h3m1 0h6m2 0h1m-28 1h1m1 0h3m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h3m-26 1h1m2 0h1m1 0h1m1 0h6m4 0h1m1 0h1m3 0h1m1 0h1m-32 1h3m1 0h1m3 0h1m1 0h4m2 0h3m1 0h2m2 0h1m7 0h1m-31 1h5m2 0h1m1 0h3m1 0h1m1 0h1m1 0h6m1 0h4m1 0h2m-32 1h1m3 0h1m1 0h1m1 0h2m3 0h3m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-30 1h3m1 0h2m5 0h4m4 0h1m2 0h1m1 0h4m2 0h1m-32 1h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h2m1 0h1m-27 1h1m2 0h2m5 0h4m1 0h3m1 0h4m1 0h1m1 0h2m1 0h1m-32 1h1m2 0h1m3 0h1m1 0h3m1 0h4m1 0h1m2 0h3m1 0h1m3 0h2m-31 1h5m1 0h1m2 0h3m1 0h3m4 0h4m1 0h1m1 0h1m1 0h1m1 0h1m-30 1h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-31 1h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h2m1 0h10m-30 1h4m1 0h1m1 0h2m1 0h2m1 0h6m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-29 1h1m2 0h1m3 0h1m3 0h3m1 0h1m3 0h3m1 0h1m1 0h1m2 0h1m-30 1h1m2 0h1m2 0h4m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-29 1h5m1 0h3m3 0h2m3 0h1m1 0h3m1 0h7m-22 1h2m4 0h2m1 0h2m2 0h1m2 0h1m3 0h1m1 0h2m-32 1h7m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m-30 1h1m5 0h1m3 0h1m2 0h2m2 0h1m1 0h4m1 0h1m3 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1m1 0h2m1 0h6m-30 1h1m1 0h3m1 0h1m4 0h2m2 0h4m2 0h3m2 0h5m-31 1h1m1 0h3m1 0h1m2 0h1m4 0h4m2 0h1m3 0h1m1 0h3m-29 1h1m5 0h1m3 0h1m4 0h5m1 0h6m-27 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m5 0h1"/></g></svg>
+<p style="margin:0"><b>Tu lis cette page sur un ordinateur ?</b><br>Scanne ce code pour installer le jeu sur ton téléphone.</p></div></div></div></section>
+<section><h2>Comment l’installer</h2>
+<details id="d-ios"><summary>Sur iPhone ou iPad</summary><div><ol><li>Ouvre <a href="jeu/installer.html">la page d’installation</a> dans Safari.</li><li>Touche Partager, puis « Sur l’écran d’accueil ».</li><li>Touche « Ajouter ». L’icône « Raquette » apparaît avec tes applications.</li></ol><p class="n">Apple n’accepte pas les fichiers APK : c’est la façon prévue pour installer un jeu depuis un site.</p></div></details>
+<details id="d-and"><summary>Sur un téléphone Android</summary><div><ol><li>Télécharge l’APK avec le bouton plus haut, puis ouvre le fichier.</li><li>Si Android le demande, autorise ton navigateur à installer des applications.</li><li>Si Play Protect affiche un avertissement, choisis « Plus de détails », puis « Installer quand même ». L’application ne vient pas du Play Store, c’est normal.</li></ol></div></details>
+<details id="d-quest"><summary>Sur un casque Quest</summary><div><p><b>Le plus simple :</b> ouvre cette page dans le navigateur du casque, choisis « Jouer sans installer », règle ton match, puis « Jouer en VR ».</p><p><b>Avec l’APK :</b></p><ol><li>Dans l’application Meta Horizon du téléphone, active le mode développeur du casque.</li><li>Sur ton ordinateur, ouvre SideQuest ou Meta Quest Developer Hub, branche le casque en USB et accepte la demande dans le casque.</li><li>Fais glisser <b>Jojo_Raquette.apk</b> dans la fenêtre du logiciel.</li><li>Dans le casque, ouvre tes applications, « Sources inconnues », puis « Jojo Raquette ». Le jeu s’ouvre dans le navigateur du casque : choisis « Jouer en VR ».</li></ol></div></details>
+<details id="d-win"><summary>Sur un PC Windows</summary><div><ol><li>Télécharge le zip, fais un clic droit dessus, puis « Extraire tout ».</li><li>Ouvre le dossier et double-clique sur <b>Jojo Raquette.exe</b>.</li><li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires », puis « Exécuter quand même ».</li></ol></div></details></section>
+<section><h2>En réalité virtuelle</h2><div class="deux"><figure><img loading="lazy" src="images/vr.webp" width="900" height="750" alt="Vue dans le casque : la raquette en main face au filet" style="aspect-ratio:6/5"><figcaption class="n" style="font-weight:500">Image prise dans un casque simulé sur ordinateur.</figcaption></figure><div><h3>Tu frappes pour de vrai</h3><ul><li>Geste vers le haut : lob.</li><li>Vers le bas, au-dessus de la tête : smash.</li><li>Tout doux : amorti.</li><li>Poignée serrée pendant la frappe : coup spécial.</li><li>Gâchette tenue puis relâchée : service.</li><li>Gâchette pendant l’échange : lancer un objet.</li><li>B ou Y maintenu : quitter.</li></ul></div></div></section>
+<footer><a href="https://johnmooz.github.io/news/">Retour au portail</a></footer></main>
+<script>(function(){var U=navigator.userAgent,q=/OculusBrowser|Quest/i.test(U),i=/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&navigator.maxTouchPoints>1,a=!q&&/Android/.test(U),w=/Windows/.test(U),k=q?'quest':i?'ios':a?'and':w?'win':'pc',c=document.querySelector('[data-a='+k+']');if(c)c.classList.add('moi');var d=document.getElementById('d-'+k);if(d)d.open=true;if(q||i||a)document.getElementById('qr').hidden=true;if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){if(!/\/jeu\/$/.test(r.scope)&&/jojo-raquette/.test(r.scope))r.unregister()})}).catch(function(){})})()</script></body></html>

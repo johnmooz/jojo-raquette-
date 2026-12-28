@@ -2,7 +2,9 @@
 
 Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D.
 
-**Jouer : https://johnmooz.github.io/jojo-raquette-/**
+**Toutes les versions : https://johnmooz.github.io/jojo-raquette-/**
+**Jouer tout de suite : https://johnmooz.github.io/jojo-raquette-/jeu/**
+**Android et Quest : [Jojo_Raquette.apk](Jojo_Raquette.apk)**
 **Version Windows : [Jojo_Raquette_Windows.zip](Jojo_Raquette_Windows.zip)** (décompresser, puis double-cliquer sur l'exécutable)
 
 - PC, téléphone (tactile ou manette Bluetooth), casque VR, application Windows
@@ -17,10 +19,12 @@ Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D.
 
 | Dossier | Contenu |
 |---|---|
-| `js/sports.js` | réglages des sports, joueurs, raquettes, volants, terrains |
-| `js/sim.js` | physique, règles, ordinateurs |
-| `js/chars.js`, `js/venues.js`, `js/view.js` | personnages, décors, affichage |
-| `js/net.js`, `js/vr.js`, `js/input.js`, `js/audio.js` | réseau, casque, commandes, sons |
+| `jeu/js/sports.js` | réglages des sports, joueurs, raquettes, volants, terrains |
+| `jeu/js/sim.js` | physique, règles, ordinateurs |
+| `jeu/js/chars.js`, `jeu/js/venues.js`, `jeu/js/view.js` | personnages, décors, affichage |
+| `jeu/js/net.js`, `jeu/js/vr.js`, `jeu/js/input.js`, `jeu/js/audio.js` | réseau, casque, commandes, sons |
+| `apk/` | code de l'application Android et Quest (`bash construire-apk.sh`) |
+| `outils-sw.py` | à lancer après une modification du jeu, pour la version hors connexion |
 | `windows/` | code du lanceur Windows (`sh construire.sh`) |
 
 Bibliothèques : three.js et PeerJS (licence MIT), polices Anybody et Figtree (OFL).

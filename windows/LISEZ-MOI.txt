@@ -11,10 +11,10 @@ Il faut Microsoft Edge (déjà présent sur Windows 10 et 11) ou Google Chrome.
 F11 : plein écran.
 
 Le jeu marche sans internet. Internet sert seulement à jouer en ligne avec
-un code et à enregistrer les records.
+un code. Les records en ligne s'enregistrent depuis la version navigateur.
 
 CLAVIER   ZQSD ou flèches : bouger et viser
           Espace frappe, J smash, K amorti, L lob
-          E ou Maj coup spécial, C contrôle (tennis ballon), Échap pause
-MANETTE   A frappe, B smash, X amorti, Y lob, RB spécial, LB contrôle
+          E ou Maj coup spécial, C contrôle (tennis ballon), F objet, Échap pause
+MANETTE   A frappe, B smash, X amorti, Y lob, RB spécial, LB contrôle, RT objet
 CASQUE    Casque relié au PC : bouton « Jouer en VR » avant le match

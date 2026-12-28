@@ -4,9 +4,9 @@
 <script src="quitter-vr.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Jojo Raquette : badminton, tennis, squash et padel</title>
-<meta name="description" content="Jeu de raquettes en 3D : badminton, tennis, tennis ballon, squash et padel. Seul, à deux ou en ligne par code, sur PC, téléphone et casque VR.">
-<meta property="og:title" content="Jojo Raquette"><meta property="og:description" content="Badminton, tennis, tennis ballon, squash et padel en 3D. PC, téléphone, casque VR et Windows."><meta property="og:image" content="https://johnmooz.github.io/jojo-raquette-/img/partage.jpg">
+<title>Jojo Raquette : badminton, tennis, tennis de table, squash et padel</title>
+<meta name="description" content="Jeu de raquettes en 3D : badminton, tennis, tennis de table, tennis ballon, squash et padel. Seul, à deux ou en ligne par code, sur PC, téléphone et casque VR.">
+<meta property="og:title" content="Jojo Raquette"><meta property="og:description" content="Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D. PC, téléphone, casque VR et Windows."><meta property="og:image" content="https://johnmooz.github.io/jojo-raquette-/img/partage.jpg">
 <meta name="theme-color" content="#0e2f2b"><link rel="icon" href="img/icone-192.png"><link rel="apple-touch-icon" href="img/icone-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
@@ -50,6 +50,8 @@
   <div id="annonce"></div><div id="sous"></div>
   <div id="vitesse"></div>
   <div id="astuce"></div>
+  <button id="objet" data-coup="objet" aria-label="Utiliser l’objet" hidden><img alt="" hidden><span></span></button>
+  <canvas id="boue" hidden></canvas>
   <div id="jauge"><i></i><span></span></div>
   <div id="tactile">
     <div id="zone"><div id="stick"><i></i></div></div>

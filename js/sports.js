@@ -8,6 +8,8 @@ export const SPORTS = {
     volley: true, bounce: true, base: 11.6, baseF: 4.2, baseB: 11.8, box: 6.4, score: 'tennis', pts: [2, 4, 6], defPts: 2, outM: .05 },
   ballon: { nom: 'Tennis ballon', L: 12.8, W1: 8.2, W2: 8.2, net: 1.1, posts: 4.5, kind: 'ball', drag: .02, r: .11, spd: 4.4, acc: 22, reach: 1.15, hPref: .75, hMax: 2.15, hLow: .11,
     volley: true, bounce: true, base: 5.2, baseF: 3, baseB: 5.6, score: 'rally', pts: [7, 11, 15], defPts: 7, touches: 2, outM: .1 },
+  ping: { nom: 'Tennis de table', L: 2.74, W1: 1.525, W2: 1.525, top: .76, net: .9125, posts: .915, kind: 'ball', drag: .1, r: .02, spd: 1.75, acc: 17, reach: .98, hPref: 1.02, hMax: 1.8, hLow: .4,
+    volley: false, bounce: true, base: 2.15, score: 'rally', pts: [7, 11, 21], defPts: 11, outM: .02 },
   squash: { nom: 'Squash', L: 9.75, W1: 6.4, W2: 7.62, kind: 'ball', drag: .016, r: .025, spd: 4.6, acc: 30, reach: 1.4, hPref: .85, hMax: 2.6, hLow: .07,
     volley: true, bounce: true, base: 1.1, score: 'rally', pts: [7, 9, 11], defPts: 7, tin: .48, serveH: 1.78, outH: 4.57, backH: 2.13, short: .555, outM: .03 },
   padel: { nom: 'Padel', L: 20, W1: 10, W2: 10, net: .9, posts: 5, kind: 'ball', drag: .019, r: .034, spd: 4.6, acc: 24, reach: 1.4, hPref: .95, hMax: 2.6, hLow: .09,
@@ -66,6 +68,19 @@ export const JOUEURS = [
   { id: 'neo',    nom: 'Néo',     v: 4, p: 3, c: 3, d: 3, sp: 'mirage',  desc: 'Cheveux bleus, idées tordues.', peau: '#dba57c', chev: '#2f6bff', coupe: 'pics', t: .98, l: .92 },
   { id: 'inca',   nom: 'Inès',    v: 3, p: 3, c: 3, d: 4, sp: 'sablier', desc: 'Prend toujours son temps, pas le tien.', peau: '#a96c43', chev: '#5c1f2e', coupe: 'longs', t: .99, l: .95, f: true },
 ];
+
+// Objets : bons pour soi (moi) ou contre l'équipe d'en face
+export const OBJETS = {
+  turbo:   { nom: 'Piment turbo',    moi: true,  col: '#ff5a2a', desc: 'Tu cours bien plus vite pendant 6 secondes.' },
+  maxi:    { nom: 'Raquette maxi',   moi: true,  col: '#59b9ff', desc: 'Raquette énorme : plus de portée et de force.' },
+  or:      { nom: 'Médaille d’or',   moi: true,  col: '#ffd23f', desc: 'Frappes parfaites, vitesse et invincibilité.' },
+  bulle:   { nom: 'Bulle',           moi: true,  col: '#9fe8ff', desc: 'Bloque le prochain mauvais coup.' },
+  soda:    { nom: 'Soda pétillant',  moi: true,  col: '#7ed957', desc: 'Remplit ta jauge de coup spécial.' },
+  peau:    { nom: 'Peau de banane',  moi: false, col: '#ffe14d', desc: 'Deux peaux glissantes chez l’adversaire.' },
+  neige:   { nom: 'Boule de neige',  moi: false, col: '#eaf7ff', desc: 'Elle poursuit un adversaire et le renverse.' },
+  orage:   { nom: 'Nuage rétrécisseur', moi: false, col: '#a78bfa', desc: 'Les adversaires deviennent tout petits.' },
+  boue:    { nom: 'Seau de boue',    moi: false, col: '#8a5a32', desc: 'Éclabousse l’écran d’en face et trouble les ordinateurs.' },
+};
 
 export const NIVEAUX = [
   { nom: 'Débutant', v: .74, err: .75, rea: .42, smash: .12, ruse: .1, faute: .05, sp: .15 },

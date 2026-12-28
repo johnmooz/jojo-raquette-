@@ -17,7 +17,7 @@ h1,h2{font-family:"Anybody Variable",sans-serif;font-weight:900;font-stretch:120
 h1{font-size:clamp(42px,8vw,76px)}h1 b{display:block;color:var(--volt);font-weight:900}
 #accueil header p{margin-top:10px;color:var(--doux);font-weight:600}
 /* chaque sport est son vrai terrain vu du dessus */
-#sports{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#sports{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .sport{position:relative;padding:0;text-align:left;transition:transform .16s;border-radius:4px}
 .sport svg{display:block;width:100%;height:auto;border-radius:4px;transition:filter .2s}
 .sport span{display:block;padding:8px 2px 0;font-weight:700;font-size:15px;line-height:1.15}
@@ -87,11 +87,19 @@ input[type=text]{width:100%;background:rgba(255,255,255,.95);color:var(--encre);
 kbd{display:inline-block;background:#fff;color:var(--encre);font:700 14px "Figtree Variable",sans-serif;border-radius:4px;padding:3px 8px;margin:2px 2px 2px 0}.cmd{width:100%;border-collapse:collapse}.cmd td{padding:8px 8px 8px 0;border-top:1px solid rgba(255,255,255,.18);vertical-align:top}.defile h3{font-size:18px}.defile p{color:var(--doux)}
 @media(max-width:760px) and (orientation:portrait){
  #voile{background:linear-gradient(0deg,rgba(9,30,28,.95) 0,rgba(9,30,28,.86) 52%,rgba(9,30,28,0) 78%)}
- .ecran{padding-left:calc(18px + var(--hg));padding-right:calc(18px + var(--hd));gap:14px}#accueil{justify-content:flex-end}#accueil header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}h1{font-size:40px}#accueil header p{white-space:nowrap;font-size:14px}#onglets button{padding:10px;font-size:15px}
- .sport span{font-size:13px}.gros{padding:11px 12px}.gros b{font-size:18px}.gros span{font-size:13px;display:block;line-height:1.25}
+ .ecran{padding-left:calc(18px + var(--hg));padding-right:calc(18px + var(--hd));gap:14px}#accueil{justify-content:flex-end}#accueil header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}h1{font-size:40px}#accueil header p{font-size:13px;max-width:76px;line-height:1.2}#onglets button{padding:10px;font-size:15px}
+ .sport span{font-size:12px}#sports{gap:7px}.gros{padding:11px 12px}.gros b{font-size:18px}.gros span{font-size:13px;display:block;line-height:1.25}
  .panneau{width:auto;top:34vh;border-right:0;border-top:3px solid #fff;padding-top:14px}#options,#aide,#ligne{top:14vh}
  #score{min-width:0;width:200px}
 }
 @media(max-height:480px){.ecran{padding-top:10px;gap:9px}#accueil{justify-content:flex-start}h1{font-size:34px}h1 b{display:inline}#accueil header p{display:none}#sports{width:62%}.gros{padding:8px 12px}.gros span{display:none}.panneau{width:62vw}.panneau h2{font-size:22px}.principal{min-height:46px;padding:9px 14px;font-size:18px}.bas>*{padding:6px 0;min-height:34px}.boite{padding:14px 18px;gap:7px}#fin tr:nth-child(n+4){display:none}#jauge{bottom:12px}#pause{width:min(560px,92vw);display:grid;grid-template-columns:1fr 1fr}#pause h2{grid-column:1/-1;margin:0}#boutons{transform:scale(.92);transform-origin:right bottom}}
 @media(prefers-reduced-motion:reduce){#annonce.va,#sous.va,#vitesse.va{animation-duration:1.6s;animation-timing-function:step-end}}
 @media(max-height:480px){.tactile #astuce{top:auto;bottom:calc(10px + var(--hb));max-width:38vw;font-size:13px}}
+
+#objet{position:absolute;left:calc(50% + min(160px,22vw) + 14px);bottom:calc(14px + var(--hb));width:74px;height:74px;pointer-events:auto;touch-action:none;background:rgba(9,24,26,.8);border:3px solid rgba(255,255,255,.55);border-radius:4px;padding:2px}#objet img{width:100%;height:100%;object-fit:contain;display:block}#objet span{position:absolute;left:-3px;bottom:100%;margin-bottom:5px;white-space:nowrap;font-weight:700;font-size:14px;text-shadow:0 1px 5px #000}
+#objet.plein{border-color:var(--volt);background:rgba(20,81,74,.95)}#objet.plein img{animation:rebond .8s infinite alternate ease-in-out}#objet.neuf{animation:pop2 .4s}@keyframes rebond{to{transform:translateY(-5px) rotate(5deg)}}@keyframes pop2{0%{transform:scale(1.6)}100%{transform:none}}
+.tactile #objet{left:auto;right:calc(172px + var(--hd));bottom:calc(172px + var(--hb));width:70px;height:70px}.tactile #objet span{display:none}
+@media(max-height:480px){.tactile #objet{right:calc(176px + var(--hd));bottom:calc(150px + var(--hb));width:62px;height:62px}}
+#boue{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){#objet.plein img{animation:none}}
+.defile .obj{display:flex;gap:12px;align-items:center}.obj img{flex:none;background:rgba(255,255,255,.12);border-radius:4px}

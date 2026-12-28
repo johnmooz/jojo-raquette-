@@ -1,6 +1,6 @@
 # Jojo Raquette
 
-Badminton, tennis, tennis ballon, squash et padel en 3D.
+Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D.
 
 **Jouer : https://johnmooz.github.io/jojo-raquette-/**
 **Version Windows : [Jojo_Raquette_Windows.zip](Jojo_Raquette_Windows.zip)** (décompresser, puis double-cliquer sur l'exécutable)
@@ -10,6 +10,7 @@ Badminton, tennis, tennis ballon, squash et padel en 3D.
 - Match, tournoi en trois tours, entraînement ; simple ou double ; 4 niveaux d'ordinateurs
 - 10 joueurs avec chacun leur coup spécial (désactivable), 8 raquettes, 7 lieux
 - Volant plume, hybride ou plastique ; tennis sur dur, terre battue ou gazon ; vent en option
+- Objets en option (désactivés au départ) : 9 objets à gagner en touchant les caisses avec la balle
 - Records en ligne par sport
 
 ## Fichiers

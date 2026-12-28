@@ -1,3 +1,4 @@
+import { chargeModeles } from './modeles.js';
 // Jojo Raquette : menus, déroulement des matchs, réseau et casque.
 import { SPORTS, VOLANTS, SURFACES, RAQUETTES, JOUEURS, SPECIAUX, NIVEAUX, MAILLOTS, LIEUX, OBJETS } from './sports.js';
 import { Sim, DT } from './sim.js';
@@ -147,5 +148,5 @@ $('jouerVR').onclick = async () => { save(); try { await VRX.enter(); depart(); 
 window.__jeu = { get M() { return M; }, C, boucle, view, NET, lance, defLocal, VA, show, VRX, set, S: () => ecran };
 if (window.__appWindows || /[?&]app=/.test(location.search)) $('win').hidden = true;
 HighScore.init({ jeu: 'jojo-raquette', titre: 'Jojo Raquette', page: 'jojo-raquette.html', mode: S().nom, position: 'aucun', cible: 'record' }); tuiles();
-(async () => { try { await Promise.all([document.fonts.load('900 40px "Anybody Variable"'), document.fonts.load('700 40px "Figtree Variable"')]); } catch (e) { } show('accueil'); view.setVenue({ sport: sport(), double: C.double, lieu: C.lieu, surface: C.surface }); view.snapM = true; view.R.setAnimationLoop(boucle); $('charge').classList.add('fini'); const c = /[?&]code=([A-Za-z]{4})/.exec(location.search); if (c) { show('ligne'); $('codeL').value = c[1].toUpperCase(); } window.__pret = 1; })();
+(async () => { try { await chargeModeles(); } catch (e) { await new Promise(r => setTimeout(r, 1500)); await chargeModeles(); } try { await Promise.all([document.fonts.load('900 40px "Anybody Variable"'), document.fonts.load('700 40px "Figtree Variable"')]); } catch (e) { } show('accueil'); view.vk = null; view.setVenue({ sport: sport(), double: C.double, lieu: C.lieu, surface: C.surface }); view.snapM = true; view.R.setAnimationLoop(boucle); $('charge').classList.add('fini'); const c = /[?&]code=([A-Za-z]{4})/.exec(location.search); if (c) { show('ligne'); $('codeL').value = c[1].toUpperCase(); } window.__pret = 1; })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

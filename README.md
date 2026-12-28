@@ -22,6 +22,8 @@ Badminton, tennis, tennis de table, tennis ballon, squash et padel en 3D.
 | `jeu/js/sports.js` | réglages des sports, joueurs, raquettes, volants, terrains |
 | `jeu/js/sim.js` | physique, règles, ordinateurs |
 | `jeu/js/chars.js`, `jeu/js/venues.js`, `jeu/js/view.js` | personnages, décors, affichage |
+| `jeu/js/nature.js`, `jeu/js/modeles.js`, `jeu/modeles/` | herbe, arbres et public ; modèles 3D sculptés |
+| `sculpture/` | programme Python qui sculpte les modèles (`python3 modeles.py`) |
 | `jeu/js/net.js`, `jeu/js/vr.js`, `jeu/js/input.js`, `jeu/js/audio.js` | réseau, casque, commandes, sons |
 | `apk/` | code de l'application Android et Quest (`bash construire-apk.sh`) |
 | `outils-sw.py` | à lancer après une modification du jeu, pour la version hors connexion |

@@ -2,6 +2,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 export { THREE };
+{ const K = THREE.ShaderChunk, i = K.tonemapping_pars_fragment.indexOf('vec3 ACESFilmicToneMapping'); if (i < 0) throw new Error('tonemapping'); let n = 0, j = K.tonemapping_pars_fragment.indexOf('{', i); do { const c = K.tonemapping_pars_fragment[j++]; n += c === '{' ? 1 : c === '}' ? -1 : 0; } while (n); // couleurs franches : l'éclat est compressé sans délaver la teinte
+  K.tonemapping_pars_fragment = K.tonemapping_pars_fragment.slice(0, i) + 'vec3 ACESFilmicToneMapping( vec3 color ) { color *= toneMappingExposure * 1.14; float m = max( color.r, max( color.g, color.b ) ), t = m < .5 ? m : .5 + .5 * ( 1. - exp( - ( m - .5 ) * 1.75 ) ); color *= t / max( m, 1e-4 ); color = mix( color, vec3( t ), smoothstep( 1.4, 7., m ) * .75 ); float l = dot( color, vec3( .3, .59, .11 ) ); color = mix( vec3( l ), color, 1.16 ); color = mix( color, color * color * ( 3. - 2. * color ), .22 ); return saturate( color ); }' + K.tonemapping_pars_fragment.slice(j);
+  K.opaque_fragment = `#ifdef LISERE
+  { vec3 hV = normalize( vViewPosition ), hU = normalize( ( viewMatrix * vec4( 0., 1., 0., 0. ) ).xyz ); float fr = 1. - saturate( dot( normal, hV ) ), hu = dot( normal, hU ) * .5 + .5; outgoingLight += diffuseColor.rgb * vec3( 1.02, .98, .92 ) * smoothstep( .5, .95, fr ) * hu * LISERE; outgoingLight += diffuseColor.rgb * diffuseColor.rgb * vec3( 1., .55, .42 ) * ( 1. - hu ) * .12; }
+#endif
+` + K.opaque_fragment; }
+/* contour clair des personnages et des feuillages */
+export const lisere = (m, k = .55) => { m.defines = { ...m.defines, LISERE: k.toFixed(2) }; return m; };
 export const V3 = THREE.Vector3, PI = Math.PI;
 export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 export function canvas(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; }

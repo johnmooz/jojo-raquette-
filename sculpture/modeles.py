@@ -71,25 +71,24 @@ def mainouv(P):
         d=smin(d,chain(P,[(x*.95,.074,0),(x*1.08,.074+l*.42,.004),(x*1.1,.074+l*.72,.013),(x*1.08,.074+l*.92,.024)],[r*1.08,r,r*.94,r*.8],.002),.0048)
     return smin(d,chain(P,[(.026,.016,.004),(.045,.043,.012),(.049,.064,.02),(.046,.08,.028)],[.0125,.0105,.0098,.008],.003),.008)
 # ---------------- tête (origine : centre du crâne, visage vers +z)
-def tete(P,fem):
-    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);j=.93 if fem else 1.04
-    d=ell(P,(0,.03,-.012),(.0765,.094,.092));d=smin(d,ell(P,(0,-.038,.018),(.0585*j,.072,.066)),.04);d=smin(d,rc(Q,(.05*j,-.052,-.002),.017,(.012*j,-.1,.054),.0165),.034);d=smin(d,ell(P,(0,-.1,.063),(.0155*j,.014,.0145)),.022)
-    d=smin(d,ell(Q,(.037,-.024,.05),(.028,.024,.027)),.035);d=smin(d,ell(Q,(.03,-.058,.036),(.031*j,.036,.036)),.035);d=smin(d,rc(Q,(.012,.0315,.0855),.0075,(.047,.032,.066),.0085),.026 if fem else .019)
-    d=smax(d,-ell(Q,(.0325,.0085,.0955),(.0185,.0115,.012)),.02) # orbites
-    n=rc(P,(0,.022,.0855),.0068,(0,-.018,.1035),.0095 if fem else .0108);n=smin(n,ell(P,(0,-.0215,.106),(.0098,.0088,.0095)),.008);n=smin(n,ell(Q,(.0102,-.0245,.0975),(.0064,.0062,.0085)),.006);d=smin(d,n,.011);d=smax(d,-ell(Q,(.0052,-.0325,.1005),(.0028,.0032,.005)),.003)
-    d=smin(d,ell(P,(0,-.057,.077),(.027,.02,.0165)),.02);yq=P[:,1]+Q[:,0]**2*-7.5+.0575 # bouche, coins relevés
-    u=ell(np.stack([P[:,0],yq-.0042-np.exp(-(Q[:,0]/.006)**2)*-.0012,P[:,2]],1),(0,0,.0905),(.0235,.0046 if fem else .0036,.0062));l=ell(np.stack([P[:,0],yq+.0056,P[:,2]],1),(0,0,.0898),(.0195,.0056 if fem else .0046,.0066));d=smin(d,smin(u,l,.0015),.005)
-    d=smax(d,-(np.sqrt(yq**2+np.maximum(P[:,2]*-1+.088,0)**2)-.0011+np.maximum(Q[:,0]-.0255,0)),.0022);d=smax(d,-sph(P,(0,-.0425,.0985),.0022),.004)
-    # paupières
-    e=V(.0318,.0075,.0742);lid=sph(Q,e,.0181);d=smin(d,lid,.0065);q=Q-e;a=-.1;xx=q[:,0]*np.cos(a)+q[:,1]*np.sin(a);yy=-q[:,0]*np.sin(a)+q[:,1]*np.cos(a);hh=np.where(yy>0,.0086 if fem else .0071,.0062 if fem else .0054);op=np.sqrt((xx/.0155)**2+(yy/hh)**2)-1;d=smax(d,-np.maximum(op*.0066,.066-Q[:,2]),.0022)
-    d=np.minimum(d,smax(sph(Q,e,.0194),np.maximum(np.abs(op-.27+.12*(yy>0))*.0066-.0012,-yy-.004),.002)) # pli
-    # oreilles
-    o=ell(Q,(.0745,-.004,-.012),(.0085,.0275,.0165));o=smax(o,-ell(Q,(.0835,-.001,-.0075),(.0065,.0195,.0098)),.005);o=smin(o,ell(Q,(.078,-.005,-.003),(.0045,.0065,.005)),.004);d=smin(d,o,.008)
-    ck=rc(P,(0,-.055,-.018),.047*j,(0,-.27,-.014),.052*(.9 if fem else 1.05));Q2=Q.copy();ck=smin(ck,rc(Q2,(.045,-.05,-.03),.012,(.012,-.2,.03),.012),.025);
-    if not fem: ck=smin(ck,ell(P,(0,-.137,.026),(.0085,.012,.009)),.016)
-    return smin(d,ck,.022)
+OE=V(.0335,.0055,.0665);OR=.0225 # yeux : centre et rayon (repris dans chars.js)
+def ouv(q,fem): # ouverture des paupières, <0 à l'intérieur
+    a=-.07;x=q[:,0]*np.cos(a)+q[:,1]*np.sin(a);y=-q[:,0]*np.sin(a)+q[:,1]*np.cos(a);h=np.where(y>0,.0152 if fem else .0136,.0112 if fem else .0102);return np.sqrt((x/.0178)**2+(y/h)**2)-1,y
+def tete(P,fem): # style jeu de console : front rond, joues pleines, grands yeux, petit nez
+    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);j=.94 if fem else 1.03
+    d=ell(P,(0,.03,-.012),(.0765,.094,.092));d=smin(d,ell(P,(0,-.034,.012),(.064*j,.068,.07)),.045);d=smin(d,rc(Q,(.047*j,-.05,.0),.02,(.013*j,-.09,.048),.0205),.04);d=smin(d,ell(P,(0,-.094,.055),(.0155*j,.013,.0145)),.028)
+    d=smin(d,ell(Q,(.039,-.03,.045),(.031,.027,.03)),.035)
+    d=smax(d,-ell(Q,(.0335,.0065,.0985),(.02,.0165,.0125)),.022)
+    n=smin(ell(P,(0,-.0185,.0935),(.0098 if fem else .0112,.0082,.0115)),ell(Q,(.0088,-.0215,.0885),(.0058,.005,.0075)),.006);d=smin(d,n,.012);d=smin(d,rc(P,(0,.012,.077),.0055,(0,-.014,.09),.006),.014)
+    d=smin(d,ell(P,(0,-.054,.071),(.027,.018,.0155)),.022);yq=P[:,1]+Q[:,0]**2*-8.5+.0555
+    u=ell(np.stack([P[:,0],yq-.0036,P[:,2]],1),(0,0,.0838),(.0225,.0042 if fem else .003,.0055));l=ell(np.stack([P[:,0],yq+.0052,P[:,2]],1),(0,0,.0832),(.0175,.0052 if fem else .004,.0058));d=smin(d,smin(u,l,.0015),.006)
+    d=smax(d,-(np.sqrt(yq**2+np.maximum(P[:,2]*-1+.08,0)**2)-.0015+np.maximum(Q[:,0]-.0265,0)),.0022)
+    q=Q-OE;lid=sph(Q,OE,OR+.0011);d=smin(d,lid,.006);op,y=ouv(q,fem);d=smax(d,-np.maximum(op*.0085,.056-Q[:,2]),.0024)
+    d=np.minimum(d,smax(sph(Q,OE,OR+.0023),np.maximum(np.abs(op-.2)*.0085-.0012,-y+.002),.002))
+    o=ell(Q,(.0745,-.004,-.012),(.0095,.0265,.0175));o=smax(o,-ell(Q,(.0845,-.001,-.0075),(.0065,.0185,.0105)),.006);d=smin(d,o,.01)
+    ck=rc(P,(0,-.055,-.018),.043*j,(0,-.27,-.014),.045*(.92 if fem else 1.08));return smin(d,ck,.022)
 def ztete(P,N,fem):
-    x=np.abs(P[:,0]);yq=P[:,1]-x*x*7.5+.0575;z=np.zeros(len(P));lev=ss(1.18,.86,np.sqrt((x/.0245)**2+((yq+.0008)/(.0105 if fem else .0085))**2))*(P[:,2]>.075);return lev
+    x=np.abs(P[:,0]);yq=P[:,1]-x*x*8.5+.0555;z=np.zeros(len(P));lev=ss(1.18,.86,np.sqrt((x/.0245)**2+((yq+.0008)/(.0105 if fem else .0085))**2))*(P[:,2]>.068);return lev
 CR=lambda P,e:ell(P,(0,.03,-.012),(.0765+e,.094+e,.092+e))
 def cap(P,e,av=.066,cote=.014,ar=-.07,sv=0,fin=0):
     a=np.abs(np.arctan2(P[:,0],P[:,2]));h=np.where(a<1.05,av+(cote-av)*ss(.45,1.05,a),np.where(a<1.85,cote+sv*(1-np.abs(a-1.45)/.4),cote+(ar-cote)*ss(1.85,2.5,a)));return smax(CR(P,e*(1-fin*ss(.045,.0,P[:,1]-h)*ss(1.7,1.2,a))),(h-P[:,1])*.8,.012 if fin<.1 else .006)
@@ -191,13 +190,14 @@ def H_ondule(P):
         d=smin(d,o,.005)
     return d
 def barbe(P):
-    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);s=tete(P,False);a=np.abs(np.arctan2(P[:,0],P[:,2]-.01));y=P[:,1];top=-.036+.034*ss(.55,1.35,a);yq=y-Q[:,0]**2*7.5+.0575;mo=(np.sqrt((Q[:,0]/.0275)**2+((yq+.001)/.0125)**2)-1)*.012;d=s-.0038-ss(-.06,-.11,y)*.006-(noise(P*V(170,70,170))-.5)*.0045;d=smax(d,y-top,.006);d=smax(d,-mo,.004);d=np.maximum(d,-(P[:,2]+.012));d=smax(d,-.128-y+np.maximum(.05-P[:,2],0)*.35,.008);
+    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);s=tete(P,False);a=np.abs(np.arctan2(P[:,0],P[:,2]-.01));y=P[:,1];top=-.036+.034*ss(.55,1.35,a);yq=y-Q[:,0]**2*8.5+.0555;mo=(np.sqrt((Q[:,0]/.0275)**2+((yq+.001)/.0125)**2)-1)*.012;d=s-.0038-ss(-.06,-.11,y)*.006-(noise(P*V(170,70,170))-.5)*.0045;d=smax(d,y-top,.006);d=smax(d,-mo,.004);d=np.maximum(d,-(P[:,2]+.012));d=smax(d,-.128-y+np.maximum(.05-P[:,2],0)*.35,.008);
     m=smax(s-.0055-(noise(P*V(170,70,170))-.5)*.003,np.maximum(np.abs(yq-.0155+Q[:,0]*.28)-.0052,Q[:,0]-.031),.004);return np.minimum(d,np.maximum(m,.06-P[:,2]))
 def sourcil(P,fem):
-    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);s=tete(P,fem);x=Q[:,0];y=P[:,1]-(.0352+.0062*np.sin(np.clip((x-.012)/.04,0,1)*2.25+.42));w=(.0026 if fem else .0042)*(1-.55*ss(.03,.053,x));d=s-.0024-(noise(P*V(320,160,320))-.5)*.0016;return np.maximum(smax(d,np.abs(y)-w,.002),np.maximum(np.maximum(.0115-x,x-.0535),.03-P[:,2]))
+    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);s=tete(P,fem);x=Q[:,0];y=P[:,1]-(.0395+.0065*np.sin(np.clip((x-.013)/.042,0,1)*2.3+.4));w=(.0032 if fem else .005)*(1-.5*ss(.034,.056,x));d=s-.0032;return np.maximum(smax(d,np.abs(y)-w,.003),np.maximum(np.maximum(.0125-x,x-.0565),.02-P[:,2]))
 def cils(P):
-    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);e=V(.0318,.0075,.0742);q=Q-e;a=-.1;xx=q[:,0]*np.cos(a)+q[:,1]*np.sin(a);yy=-q[:,0]*np.sin(a)+q[:,1]*np.cos(a);op=np.sqrt((xx/.0159)**2+(yy/.009)**2)-1;s=np.abs(ln(q)-.0196)-.0021;d=np.maximum(np.maximum(s,np.abs(op-.02)*.009-.0012),-yy+.0005);
-    for i,(x,y) in enumerate([(.0098,.0071),(.0133,.0052),(.0158,.0028)]): d=np.minimum(d,rc(q,(x,y,.0125-i*.003),.0011,(x+.0055,y+.0052-i*.0008,.0135-i*.003),.0003))
+    Q=P.copy();Q[:,0]=np.abs(Q[:,0]);q=Q-OE;op,y=ouv(q,True);s=np.abs(ln(q)-OR-.002)-.0022;d=np.maximum(np.maximum(s,np.abs(op-.0)*.011-.0016),-y+.001)
+    for i,(x,y) in enumerate([(.0098,.0135),(.0145,.0098),(.0172,.0055)]):
+        z=np.sqrt(max(0,(OR+.0015)**2-x*x-y*y));d=np.minimum(d,rc(q,(x,y,z),.0017,(x+.0062,y+.0062-i*.0012,z-.0005),.0004))
     return d
 # ---------------- écriture
 class Paquet:
@@ -252,8 +252,8 @@ def corps(fem):
         q['w']=w;M.append(q)
     K.put('chaussettes',join(M))
     h=mesh(lambda P:np.maximum(tete(P,fem),-.25-P[:,1]),(-.095,-.258,-.12),(.095,.14,.13),.0024,8600,ne=.0009,ao=.022);h['z']=ztete(h['p'],h['n'],fem);w=poids(len(h['p']));a=ss(-.085,-.15,h['p'][:,1]);w[:,B['tete']]=1-a;w[:,B['cou']]=a;h['w']=w;K.put('tete',h,zf=1)
-    s=mesh(lambda P:sourcil(P,fem),(-.06,.02,.05),(.06,.055,.11),.0011,1500,proj=1,ao=.01);K.put('sourcils',s)
-    if fem: K.put('cils',mesh(cils,(-.06,0,.06),(.06,.03,.1),.0008,1600,proj=1,ao=.01))
+    s=mesh(lambda P:sourcil(P,fem),(-.065,.02,.02),(.065,.062,.11),.0011,1500,proj=1,ao=.01);K.put('sourcils',s)
+    if fem: K.put('cils',mesh(cils,(-.066,0,.045),(.066,.034,.1),.0008,1600,proj=1,ao=.01))
     K.save(f'corps-{t}.bin')
 def objets():
     K=Paquet();m=mesh(chaussure,(-.065,-.055,-.1),(.065,.085,.195),.0022,3600,ao=.02);m['z']=zchauss(m['p'],m['n']).astype(float);K.put('chaussure',m)
@@ -279,16 +279,16 @@ def gens():
             Q=ab(P);d=torse(P-V(0,dy,0),fem,True)-.014;d=smax(d,.87+dy-P[:,1],.01);sl=rc(Q,Sh+U*.01,.06*f,Sh+U*.17,.063*f);return smin(d,sl,.045)-(fbm(P*V(9,14,9),2)-.4)*.012
         def peau(P):
             Q=ab(P);a=rc(Q,Sh+U*.13,.045*f,El,.037*f);a=smin(a,rc(Q,El,.037*f,Ha,.026*f),.02);h=(Ha-El)/np.linalg.norm(Ha-El);return smin(a,ell(Q-h*.05,Ha,(.03,.034,.04)),.02)
-        T0=V(0,1.70+dy,.01);tt=lambda P:np.maximum(tete((P-T0)/1.08,fem)*1.08,1.44+dy-P[:,1])
+        T0=V(0,1.735+dy,.012);tt=lambda P:np.maximum(tete((P-T0)/1.42,fem)*1.42,1.43+dy-P[:,1])
         if assis: bas=lambda P:smin(ell(P,(0,.1,-.0),(.158,.1,.125)),chain(ab(P),[(.085,.085,.02),(.112,.082,.40),(.112,-.35,.42)],[.09*f,.066*f,.05*f],.02),.05)-(fbm(P*11,2)-.4)*.012
         else: bas=lambda P:np.maximum(smin(smin(leg(P,.95,fem),leg(mir(P,-1),.95,fem),.01),ell(P,(0,.93,0),(.15,.1,.11)),.05)-.014-(fbm(P*11,2)-.4)*.012,.07-P[:,1])
         px,pz=(.112,.42) if assis else (.085,0);py=-.375 if assis else .055
         pied=lambda P:chaussure(ab(P)*1-V(px,py,pz))
-        hr=dict(court=H_court,longs=H_longs,carre=H_carre).get(coif) or (lambda P:np.minimum(np.maximum(CR(P,.012),.045-P[:,1]),smax(ell(P,(0,.05,.09),(.07,.012,.075)),.045-P[:,1],.004)));ch=lambda P:hr((P-T0)/1.08)*1.08
-        yx=lambda P:sph(ab(P),T0+V(.0318,.0075,.0845)*1.08,.0098)
+        hr=dict(court=H_court,longs=H_longs,carre=H_carre).get(coif) or (lambda P:np.minimum(np.maximum(CR(P,.012),.045-P[:,1]),smax(ell(P,(0,.05,.09),(.07,.012,.075)),.045-P[:,1],.004)));ch=lambda P:hr((P-T0)/1.42)*1.42
+        yx=lambda P:sph(ab(P),T0+V(.0325,.0065,.0815)*1.42,.0172)
         b0,b1=(-.45,.65) if assis else (-.02,1.6)
-        parts=[(1,haut,(-.36,.85+dy,-.2),(.36,1.56+dy,.2),.011,300,90),(0,peau,(-.36,.85+dy,-.1),(.36,1.4+dy,.42),.008,220,64),(0,tt,(-.11,1.42+dy,-.14),(.11,1.86+dy,.16),.006,420,70),(2,bas,(-.26,-.42 if assis else .05,-.2),(.26,.24 if assis else 1.06,.52 if assis else .2),.012,260,84),(4,pied,(-.2,py-.06,pz-.11),(.2,py+.09,pz+.2),.007,160,36),(6 if coif=='casquette' else 3,ch,(-.19,1.35+dy,-.2),(.19,1.92+dy,.2),.0075,340,80),(5,yx,(-.06,1.68+dy,.05),(.06,1.74+dy,.13),.004,40,0)]
-        for lod,q in (('p',5),('l',6)):
+        parts=[(1,haut,(-.36,.85+dy,-.2),(.36,1.56+dy,.2),.011,300,90,46),(0,peau,(-.36,.85+dy,-.1),(.36,1.4+dy,.42),.008,220,64,30),(0,tt,(-.14,1.41+dy,-.18),(.14,1.95+dy,.19),.006,420,70,42),(2,bas,(-.26,-.42 if assis else .05,-.2),(.26,.24 if assis else 1.06,.52 if assis else .2),.012,260,84,38),(4,pied,(-.2,py-.06,pz-.11),(.2,py+.09,pz+.2),.007,160,36,14),(6 if coif=='casquette' else 3,ch,(-.24,1.3+dy,-.26),(.24,2.02+dy,.25),.0075,340,80,38),(5,yx,(-.08,1.69+dy,.06),(.08,1.80+dy,.16),.004,40,0,0)]
+        for lod,q in (('p',5),('l',6),('v',7)):
             M=[]
             for p in parts:
                 if not p[q]: continue

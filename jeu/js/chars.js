@@ -119,7 +119,7 @@ export class Perso {
     this.head(c, pre, peau, rouge, PO, col, vc); this.rk = null; if (sport !== 'ballon') { this.rk = racket(rk, sport); this.g.add(this.rk); }
     this.L = { th: .44 * k, sh: .43 * k, ua: .275 * k, fa: .255 * k }; this.ph = Math.random() * 6; this.yaw = null; this.J = { hand: new V3(.3, 1, .3), dir: new V3(0, .8, .5), lh: new V3(-.3, 1, .3), pel: .88 * k, lean: 0, side: 0, tw: 0, kick: 0 }; this.mood = 0; this.moodT = 0; this.bl = 2; this.swN = -1; this.f = [new V3(), new V3()]; this.hs = 0; this.ice = null; this.habit = habit;
     { // tête et cou : une seule peau, reliée au buste
-      const m = habit(this.hg, skin); m.morphTargetInfluences = [0]; this.visage = m; } this.g.traverse(o => { if (o.material && o.material.isMeshStandardMaterial && !o.material.transparent && !o.material.defines.LISERE) lisere(o.material, .6); });
+      const m = habit(this.hg, skin); m.morphTargetInfluences = [0]; this.visage = m; } this.g.traverse(o => { if (o.material && o.material.isMeshStandardMaterial && !o.material.transparent && !o.material.defines.LISERE) { lisere(o.material, .6); if (o.material.metalness < .5) o.material.envMapIntensity = .6; } });
   }
   head(c, pre, peau, rouge, PO, col, vc) {
     const H = this.tete, src = G[pre + 'tete'], p = src.attributes.position, lev = c.f ? mix(teint(c), c.id === 'carmen' || c.id === 'lina' ? '#b5122f' : '#c8304c', .62) : mix(teint(c), '#8f3a30', .42), ombre = c.f ? mix(teint(c), '#5a2a4a', .42) : peau, poil = new THREE.Color(c.chev), age = c.id === 'paulette';
